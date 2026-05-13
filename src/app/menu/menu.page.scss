@@ -1,0 +1,307 @@
+// ============================================================
+// MENU PAGE — Estilos
+// ============================================================
+
+.menu-content {
+  --background: var(--app-bg-primary);
+  --padding-bottom: 24px;
+}
+
+// Saudação no topo
+.menu-greeting {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 8px;
+
+  .greeting-text {
+    font-size: 18px;
+    color: var(--ion-text-color);
+    margin: 0 0 4px;
+
+    strong {
+      color: #00d4ff;
+    }
+  }
+
+  .greeting-sub {
+    font-size: 13px;
+    color: var(--app-text-muted);
+    margin: 0 0 16px;
+  }
+}
+
+// Mini estatísticas
+.stats-mini {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 8px;
+  overflow: hidden;
+
+  .mini-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    .mini-number {
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00d4ff, #7b2fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .mini-label {
+      font-size: 10px;
+      color: var(--app-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+  }
+
+  .mini-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+  }
+}
+
+// Info do usuário na toolbar
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+  font-size: 13px;
+  color: var(--app-text-accent);
+  font-weight: 600;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+// Grid de botões
+.menu-grid {
+  padding: 8px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+// Card de menu base
+.menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 14px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: left;
+  overflow: hidden;
+
+  // Brilho de fundo decorativo
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    opacity: 0.15;
+    transition: all 0.3s ease;
+  }
+
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .card-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s ease;
+
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+
+  &:active .card-icon-wrap {
+    transform: scale(1.1);
+  }
+
+  .card-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--app-text-muted);
+    line-height: 1.3;
+    display: block;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 16px;
+  }
+
+  // Card de largura total
+  &.card-full {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+
+    .card-icon-wrap {
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .card-text {
+      flex: 1;
+    }
+
+    .card-label {
+      margin-bottom: 2px;
+    }
+
+    .card-arrow {
+      position: static;
+      color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// Variações de cor por card
+.card-blue {
+  border-color: rgba(0, 212, 255, 0.2);
+  background: rgba(0, 212, 255, 0.06);
+
+  &::before { background: #00d4ff; }
+
+  .card-icon-wrap {
+    background: rgba(0, 212, 255, 0.15);
+    ion-icon { color: #00d4ff; }
+  }
+
+  box-shadow: 0 4px 24px rgba(0, 212, 255, 0.08);
+}
+
+.card-purple {
+  border-color: rgba(123, 47, 255, 0.2);
+  background: rgba(123, 47, 255, 0.06);
+
+  &::before { background: #7b2fff; }
+
+  .card-icon-wrap {
+    background: rgba(123, 47, 255, 0.15);
+    ion-icon { color: #7b2fff; }
+  }
+
+  box-shadow: 0 4px 24px rgba(123, 47, 255, 0.08);
+}
+
+.card-teal {
+  border-color: rgba(0, 255, 179, 0.2);
+  background: rgba(0, 255, 179, 0.05);
+
+  &::before { background: #00ffb3; }
+
+  .card-icon-wrap {
+    background: rgba(0, 255, 179, 0.12);
+    ion-icon { color: #00ffb3; }
+  }
+
+  box-shadow: 0 4px 24px rgba(0, 255, 179, 0.06);
+}
+
+.card-green {
+  border-color: rgba(0, 230, 118, 0.2);
+  background: rgba(0, 230, 118, 0.05);
+
+  &::before { background: #00e676; }
+
+  .card-icon-wrap {
+    background: rgba(0, 230, 118, 0.12);
+    ion-icon { color: #00e676; }
+  }
+
+  box-shadow: 0 4px 24px rgba(0, 230, 118, 0.06);
+}
+
+.card-orange {
+  border-color: rgba(255, 145, 0, 0.2);
+  background: rgba(255, 145, 0, 0.05);
+
+  &::before { background: #ff9100; }
+
+  .card-icon-wrap {
+    background: rgba(255, 145, 0, 0.12);
+    ion-icon { color: #ff9100; }
+  }
+
+  box-shadow: 0 4px 24px rgba(255, 145, 0, 0.06);
+}
+
+.card-indigo {
+  border-color: rgba(63, 81, 181, 0.3);
+  background: rgba(63, 81, 181, 0.08);
+
+  &::before { background: #3f51b5; }
+
+  .card-icon-wrap {
+    background: rgba(63, 81, 181, 0.2);
+    ion-icon { color: #7986cb; }
+  }
+
+  box-shadow: 0 4px 24px rgba(63, 81, 181, 0.08);
+}
+
+.card-danger {
+  border-color: rgba(255, 23, 68, 0.2);
+  background: rgba(255, 23, 68, 0.05);
+
+  .card-icon-wrap {
+    background: rgba(255, 23, 68, 0.12);
+    ion-icon { color: #ff1744; }
+  }
+
+  box-shadow: 0 4px 24px rgba(255, 23, 68, 0.06);
+}

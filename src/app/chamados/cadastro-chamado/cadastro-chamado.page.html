@@ -1,0 +1,201 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+
+  <form (ngSubmit)="salvarChamado()" #chamadoForm="ngForm" novalidate>
+
+    <!-- Seção: Solicitante -->
+    <div class="form-section animate-fade-in-up">
+      <div class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        Informações do Solicitante
+      </div>
+
+      <!-- Solicitante -->
+      <div class="field-group">
+        <label class="field-label required">Nome do Solicitante</label>
+        <div class="input-wrapper" [class.input-error]="tentou && !chamado.solicitante">
+          <ion-icon name="person-circle-outline" class="input-icon"></ion-icon>
+          <input
+            type="text"
+            [(ngModel)]="chamado.solicitante"
+            name="solicitante"
+            placeholder="Ex: João Silva"
+            class="custom-input"
+          />
+        </div>
+        <span class="error-msg" *ngIf="tentou && !chamado.solicitante">
+          <ion-icon name="alert-circle-outline"></ion-icon> Campo obrigatório
+        </span>
+      </div>
+
+      <!-- Setor -->
+      <div class="field-group">
+        <label class="field-label">Setor / Departamento</label>
+        <div class="input-wrapper">
+          <ion-icon name="business-outline" class="input-icon"></ion-icon>
+          <input
+            type="text"
+            [(ngModel)]="chamado.setor"
+            name="setor"
+            placeholder="Ex: Financeiro, RH, TI..."
+            class="custom-input"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Seção: Chamado -->
+    <div class="form-section animate-fade-in-up animate-delay-2">
+      <div class="section-title">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Detalhes do Chamado
+      </div>
+
+      <!-- Título -->
+      <div class="field-group">
+        <label class="field-label required">Título do Chamado</label>
+        <div class="input-wrapper" [class.input-error]="tentou && !chamado.titulo">
+          <ion-icon name="create-outline" class="input-icon"></ion-icon>
+          <input
+            type="text"
+            [(ngModel)]="chamado.titulo"
+            name="titulo"
+            placeholder="Resumo breve do problema"
+            class="custom-input"
+          />
+        </div>
+        <span class="error-msg" *ngIf="tentou && !chamado.titulo">
+          <ion-icon name="alert-circle-outline"></ion-icon> Campo obrigatório
+        </span>
+      </div>
+
+      <!-- Descrição -->
+      <div class="field-group">
+        <label class="field-label required">Descrição do Problema</label>
+        <div class="input-wrapper textarea-wrapper" [class.input-error]="tentou && !chamado.descricao">
+          <textarea
+            [(ngModel)]="chamado.descricao"
+            name="descricao"
+            placeholder="Descreva o problema com detalhes..."
+            class="custom-textarea"
+            rows="4"
+          ></textarea>
+        </div>
+        <span class="error-msg" *ngIf="tentou && !chamado.descricao">
+          <ion-icon name="alert-circle-outline"></ion-icon> Campo obrigatório
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Seção: Classificação -->
+    <div class="form-section animate-fade-in-up animate-delay-3">
+      <div class="section-title">
+        <ion-icon name="options-outline"></ion-icon>
+        Classificação
+      </div>
+
+      <!-- Prioridade -->
+      <div class="field-group">
+        <label class="field-label required">Prioridade</label>
+        <div class="priority-grid">
+          <button
+            type="button"
+            class="priority-btn"
+            *ngFor="let p of prioridades"
+            [class.selected]="chamado.prioridade === p.valor"
+            [class]="'priority-btn priority-' + p.classe + (chamado.prioridade === p.valor ? ' selected' : '')"
+            (click)="chamado.prioridade = p.valor"
+          >
+            <ion-icon [name]="p.icone"></ion-icon>
+            {{ p.valor }}
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="tentou && !chamado.prioridade">
+          <ion-icon name="alert-circle-outline"></ion-icon> Selecione uma prioridade
+        </span>
+      </div>
+
+      <!-- Status -->
+      <div class="field-group">
+        <label class="field-label">Status Inicial</label>
+        <div class="select-wrapper">
+          <ion-icon name="flag-outline" class="input-icon"></ion-icon>
+          <select [(ngModel)]="chamado.status" name="status" class="custom-select">
+            <option value="Aberto">Aberto</option>
+            <option value="Em atendimento">Em atendimento</option>
+            <option value="Concluído">Concluído</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+          <ion-icon name="chevron-down-outline" class="select-arrow"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Data de Abertura -->
+      <div class="field-group">
+        <label class="field-label">Data de Abertura</label>
+        <div class="input-wrapper">
+          <ion-icon name="calendar-outline" class="input-icon"></ion-icon>
+          <input
+            type="date"
+            [(ngModel)]="chamado.dataAbertura"
+            name="dataAbertura"
+            class="custom-input date-input"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Seção: Técnico -->
+    <div class="form-section animate-fade-in-up animate-delay-4">
+      <div class="section-title">
+        <ion-icon name="construct-outline"></ion-icon>
+        Técnico Responsável
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">Selecionar Técnico</label>
+        <div class="select-wrapper" [class.input-error]="tentou && !chamado.tecnico">
+          <ion-icon name="person-outline" class="input-icon"></ion-icon>
+          <select [(ngModel)]="chamado.tecnico" name="tecnico" class="custom-select">
+            <option value="">-- Selecione um técnico --</option>
+            <option *ngFor="let t of tecnicosAtivos" [value]="t.nome">{{ t.nome }} ({{ t.especialidade }})</option>
+          </select>
+          <ion-icon name="chevron-down-outline" class="select-arrow"></ion-icon>
+        </div>
+        <span class="error-msg" *ngIf="tentou && !chamado.tecnico">
+          <ion-icon name="alert-circle-outline"></ion-icon> Selecione um técnico
+        </span>
+        <p class="field-hint" *ngIf="tecnicosAtivos.length === 0">
+          <ion-icon name="warning-outline"></ion-icon>
+          Nenhum técnico ativo cadastrado. <span (click)="irParaTecnicos()" class="link-hint">Cadastre um técnico</span> antes.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="form-actions animate-fade-in-up animate-delay-5">
+      <button type="submit" class="btn-salvar" id="btn-salvar-chamado">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Salvar Chamado
+      </button>
+      <button type="button" class="btn-cancelar" (click)="voltar()" id="btn-cancelar-chamado">
+        <ion-icon name="close-circle-outline"></ion-icon>
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+</ion-content>

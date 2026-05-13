@@ -1,0 +1,134 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+
+  <form (ngSubmit)="salvarTecnico()" #tecnicoForm="ngForm" novalidate>
+
+    <!-- Seção: Dados Pessoais -->
+    <div class="form-section animate-fade-in-up">
+      <div class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        Dados do Técnico
+      </div>
+
+      <!-- Nome -->
+      <div class="field-group">
+        <label class="field-label required">Nome Completo</label>
+        <div class="input-wrapper" [class.input-error]="tentou && !tecnico.nome">
+          <ion-icon name="person-circle-outline" class="input-icon"></ion-icon>
+          <input
+            type="text"
+            [(ngModel)]="tecnico.nome"
+            name="nome"
+            placeholder="Ex: Carlos Técnico"
+            class="custom-input"
+          />
+        </div>
+        <span class="error-msg" *ngIf="tentou && !tecnico.nome">
+          <ion-icon name="alert-circle-outline"></ion-icon> Campo obrigatório
+        </span>
+      </div>
+
+      <!-- Contato -->
+      <div class="field-group">
+        <label class="field-label required">Contato (telefone ou e-mail)</label>
+        <div class="input-wrapper" [class.input-error]="tentou && !tecnico.contato">
+          <ion-icon name="call-outline" class="input-icon"></ion-icon>
+          <input
+            type="text"
+            [(ngModel)]="tecnico.contato"
+            name="contato"
+            placeholder="Ex: (11) 99999-0000 ou nome@email.com"
+            class="custom-input"
+          />
+        </div>
+        <span class="error-msg" *ngIf="tentou && !tecnico.contato">
+          <ion-icon name="alert-circle-outline"></ion-icon> Campo obrigatório
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Seção: Especialidade -->
+    <div class="form-section animate-fade-in-up animate-delay-2">
+      <div class="section-title">
+        <ion-icon name="construct-outline"></ion-icon>
+        Especialidade
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">Área de Especialização</label>
+        <div class="especialidade-grid">
+          <button
+            type="button"
+            class="espec-btn"
+            *ngFor="let e of especialidades"
+            [class.selected]="tecnico.especialidade === e.valor"
+            (click)="tecnico.especialidade = e.valor"
+          >
+            <ion-icon [name]="e.icone"></ion-icon>
+            <span>{{ e.valor }}</span>
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="tentou && !tecnico.especialidade">
+          <ion-icon name="alert-circle-outline"></ion-icon> Selecione uma especialidade
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Seção: Situação -->
+    <div class="form-section animate-fade-in-up animate-delay-3">
+      <div class="section-title">
+        <ion-icon name="toggle-outline"></ion-icon>
+        Situação
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Situação Atual</label>
+        <div class="situacao-toggle">
+          <button
+            type="button"
+            class="situacao-btn"
+            [class.ativo]="tecnico.situacao === 'Ativo'"
+            (click)="tecnico.situacao = 'Ativo'"
+          >
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            Ativo
+          </button>
+          <button
+            type="button"
+            class="situacao-btn"
+            [class.inativo]="tecnico.situacao === 'Inativo'"
+            (click)="tecnico.situacao = 'Inativo'"
+          >
+            <ion-icon name="pause-circle-outline"></ion-icon>
+            Inativo
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Botões -->
+    <div class="form-actions animate-fade-in-up animate-delay-4">
+      <button type="submit" class="btn-salvar" id="btn-salvar-tecnico">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Salvar Técnico
+      </button>
+      <button type="button" class="btn-cancelar" (click)="voltar()">
+        <ion-icon name="close-circle-outline"></ion-icon>
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+</ion-content>

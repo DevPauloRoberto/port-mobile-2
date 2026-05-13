@@ -1,0 +1,117 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/detalhe-chamado/' + chamadoId" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content" *ngIf="chamado">
+
+  <!-- Info do chamado atual -->
+  <div class="chamado-resumo animate-fade-in-down">
+    <div class="resumo-id">#{{ chamado.id }}</div>
+    <h3 class="resumo-titulo">{{ chamado.titulo }}</h3>
+    <div class="resumo-meta">
+      <span class="badge-status" [class]="getStatusClasse(chamado.status)">
+        Status atual: {{ chamado.status }}
+      </span>
+    </div>
+  </div>
+
+  <form (ngSubmit)="salvarStatus()" #statusForm="ngForm" novalidate>
+
+    <!-- Seção: Novo Status -->
+    <div class="form-section animate-fade-in-up animate-delay-1">
+      <div class="section-title">
+        <ion-icon name="flag-outline"></ion-icon>
+        Novo Status do Chamado
+      </div>
+
+      <div class="field-group">
+        <label class="field-label required">Selecionar Status</label>
+        <div class="status-grid">
+          <button
+            type="button"
+            class="status-btn"
+            *ngFor="let s of statusOptions"
+            [class.selected]="novoStatus === s.valor"
+            [class]="'status-btn status-' + s.classe + (novoStatus === s.valor ? ' selected' : '')"
+            (click)="novoStatus = s.valor"
+          >
+            <ion-icon [name]="s.icone"></ion-icon>
+            <span>{{ s.valor }}</span>
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="tentou && !novoStatus">
+          <ion-icon name="alert-circle-outline"></ion-icon> Selecione um status
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Seção: Observação -->
+    <div class="form-section animate-fade-in-up animate-delay-2">
+      <div class="section-title">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        Observação do Atendimento
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Detalhes do atendimento <span class="optional">(opcional)</span></label>
+        <div class="input-wrapper textarea-wrapper">
+          <textarea
+            [(ngModel)]="observacao"
+            name="observacao"
+            placeholder="Descreva o que foi feito, soluções aplicadas, pendências..."
+            class="custom-textarea"
+            rows="5"
+          ></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Preview do que será salvo -->
+    <div class="preview-card animate-fade-in-up animate-delay-3" *ngIf="novoStatus">
+      <div class="preview-title">
+        <ion-icon name="eye-outline"></ion-icon>
+        Preview das alterações
+      </div>
+      <div class="preview-row">
+        <span class="preview-label">Status anterior</span>
+        <span class="badge-status" [class]="getStatusClasse(chamado.status)">{{ chamado.status }}</span>
+      </div>
+      <div class="preview-arrow">
+        <ion-icon name="arrow-down-outline"></ion-icon>
+      </div>
+      <div class="preview-row">
+        <span class="preview-label">Novo status</span>
+        <span class="badge-status" [class]="getStatusClasse(novoStatus)">{{ novoStatus }}</span>
+      </div>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="form-actions animate-fade-in-up animate-delay-4">
+      <button type="submit" class="btn-salvar" id="btn-salvar-status">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Salvar Atualização
+      </button>
+      <button type="button" class="btn-cancelar" (click)="cancelar()">
+        <ion-icon name="close-circle-outline"></ion-icon>
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+</ion-content>
+
+<ion-content *ngIf="!chamado" class="form-content">
+  <div class="empty-state animate-fade-in-up">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <button class="btn-cancelar" (click)="cancelar()">Voltar</button>
+  </div>
+</ion-content>

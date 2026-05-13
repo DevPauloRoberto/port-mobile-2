@@ -1,0 +1,151 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="resumo-content">
+
+  <!-- Cabeçalho -->
+  <div class="resumo-header animate-fade-in-down">
+    <div class="header-icon">
+      <ion-icon name="stats-chart-outline"></ion-icon>
+    </div>
+    <h2>Dashboard de Chamados</h2>
+    <p>Visão geral do sistema</p>
+  </div>
+
+  <!-- Card total geral -->
+  <div class="total-card animate-fade-in-up animate-delay-1">
+    <div class="total-numero">{{ totalChamados }}</div>
+    <div class="total-label">Total de Chamados Registrados</div>
+    <div class="total-sub">{{ tecnicosAtivos }} técnico(s) ativo(s) na equipe</div>
+  </div>
+
+  <!-- Seção: Por Status -->
+  <div class="resumo-section animate-fade-in-up animate-delay-2">
+    <div class="section-header-label">
+      <ion-icon name="flag-outline"></ion-icon>
+      Chamados por Status
+    </div>
+    <div class="stats-grid">
+
+      <div class="stat-item stat-aberto">
+        <div class="stat-icon"><ion-icon name="radio-button-on-outline"></ion-icon></div>
+        <div class="stat-num">{{ resumoStatus['Aberto'] || 0 }}</div>
+        <div class="stat-name">Aberto</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width]="getPercentual(resumoStatus['Aberto']) + '%'"></div>
+        </div>
+      </div>
+
+      <div class="stat-item stat-em-atendimento">
+        <div class="stat-icon"><ion-icon name="sync-outline"></ion-icon></div>
+        <div class="stat-num">{{ resumoStatus['Em atendimento'] || 0 }}</div>
+        <div class="stat-name">Atendendo</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width]="getPercentual(resumoStatus['Em atendimento']) + '%'"></div>
+        </div>
+      </div>
+
+      <div class="stat-item stat-concluido">
+        <div class="stat-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
+        <div class="stat-num">{{ resumoStatus['Concluído'] || 0 }}</div>
+        <div class="stat-name">Concluído</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width]="getPercentual(resumoStatus['Concluído']) + '%'"></div>
+        </div>
+      </div>
+
+      <div class="stat-item stat-cancelado">
+        <div class="stat-icon"><ion-icon name="close-circle-outline"></ion-icon></div>
+        <div class="stat-num">{{ resumoStatus['Cancelado'] || 0 }}</div>
+        <div class="stat-name">Cancelado</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width]="getPercentual(resumoStatus['Cancelado']) + '%'"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Seção: Por Prioridade -->
+  <div class="resumo-section animate-fade-in-up animate-delay-3">
+    <div class="section-header-label">
+      <ion-icon name="alert-outline"></ion-icon>
+      Chamados por Prioridade
+    </div>
+
+    <div class="prioridade-lista">
+
+      <div class="prioridade-item">
+        <div class="prioridade-dot dot-urgente"></div>
+        <div class="prioridade-info">
+          <span class="prioridade-nome">Urgente</span>
+          <div class="prioridade-bar-wrap">
+            <div class="prioridade-bar">
+              <div class="prioridade-bar-fill bar-urgente" [style.width]="getPercentual(resumoPrioridade['Urgente']) + '%'"></div>
+            </div>
+          </div>
+        </div>
+        <span class="prioridade-count">{{ resumoPrioridade['Urgente'] || 0 }}</span>
+      </div>
+
+      <div class="prioridade-item">
+        <div class="prioridade-dot dot-alta"></div>
+        <div class="prioridade-info">
+          <span class="prioridade-nome">Alta</span>
+          <div class="prioridade-bar-wrap">
+            <div class="prioridade-bar">
+              <div class="prioridade-bar-fill bar-alta" [style.width]="getPercentual(resumoPrioridade['Alta']) + '%'"></div>
+            </div>
+          </div>
+        </div>
+        <span class="prioridade-count">{{ resumoPrioridade['Alta'] || 0 }}</span>
+      </div>
+
+      <div class="prioridade-item">
+        <div class="prioridade-dot dot-media"></div>
+        <div class="prioridade-info">
+          <span class="prioridade-nome">Média</span>
+          <div class="prioridade-bar-wrap">
+            <div class="prioridade-bar">
+              <div class="prioridade-bar-fill bar-media" [style.width]="getPercentual(resumoPrioridade['Média']) + '%'"></div>
+            </div>
+          </div>
+        </div>
+        <span class="prioridade-count">{{ resumoPrioridade['Média'] || 0 }}</span>
+      </div>
+
+      <div class="prioridade-item">
+        <div class="prioridade-dot dot-baixa"></div>
+        <div class="prioridade-info">
+          <span class="prioridade-nome">Baixa</span>
+          <div class="prioridade-bar-wrap">
+            <div class="prioridade-bar">
+              <div class="prioridade-bar-fill bar-baixa" [style.width]="getPercentual(resumoPrioridade['Baixa']) + '%'"></div>
+            </div>
+          </div>
+        </div>
+        <span class="prioridade-count">{{ resumoPrioridade['Baixa'] || 0 }}</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Atalhos rápidos -->
+  <div class="atalhos animate-fade-in-up animate-delay-4">
+    <button class="atalho-btn" (click)="irPara('/lista-chamados')">
+      <ion-icon name="list-outline"></ion-icon>
+      Ver Chamados
+    </button>
+    <button class="atalho-btn" (click)="irPara('/cadastro-chamado')">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      Novo Chamado
+    </button>
+  </div>
+
+</ion-content>

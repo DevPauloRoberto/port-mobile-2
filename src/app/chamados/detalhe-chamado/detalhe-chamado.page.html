@@ -1,0 +1,114 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhe do Chamado</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirmarExclusao()" color="danger" id="btn-excluir-chamado">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalhe-content" *ngIf="chamado">
+
+  <!-- Header de status -->
+  <div class="detalhe-header animate-fade-in-down" [class]="'header-' + getStatusClasse(chamado.status)">
+    <div class="header-top">
+      <span class="chamado-numero">#{{ chamado.id }}</span>
+      <div class="badges-header">
+        <span class="badge-prioridade" [class]="getPrioridadeClasse(chamado.prioridade)">
+          {{ chamado.prioridade }}
+        </span>
+        <span class="badge-status" [class]="getStatusClasse(chamado.status)">
+          {{ chamado.status }}
+        </span>
+      </div>
+    </div>
+    <h1 class="chamado-titulo-detalhe">{{ chamado.titulo }}</h1>
+    <div class="data-abertura">
+      <ion-icon name="calendar-outline"></ion-icon>
+      Aberto em {{ formatarData(chamado.dataAbertura) }}
+    </div>
+  </div>
+
+  <!-- Seção: Solicitante -->
+  <div class="info-card animate-fade-in-up animate-delay-1">
+    <div class="info-card-title">
+      <ion-icon name="person-outline"></ion-icon>
+      Solicitante
+    </div>
+    <div class="info-row">
+      <span class="info-label">Nome</span>
+      <span class="info-value">{{ chamado.solicitante }}</span>
+    </div>
+    <div class="info-row" *ngIf="chamado.setor">
+      <span class="info-label">Setor</span>
+      <span class="info-value">{{ chamado.setor }}</span>
+    </div>
+  </div>
+
+  <!-- Seção: Descrição -->
+  <div class="info-card animate-fade-in-up animate-delay-2">
+    <div class="info-card-title">
+      <ion-icon name="document-text-outline"></ion-icon>
+      Descrição do Problema
+    </div>
+    <p class="descricao-texto">{{ chamado.descricao }}</p>
+  </div>
+
+  <!-- Seção: Técnico -->
+  <div class="info-card animate-fade-in-up animate-delay-3">
+    <div class="info-card-title">
+      <ion-icon name="construct-outline"></ion-icon>
+      Técnico Responsável
+    </div>
+    <div class="tecnico-info">
+      <div class="tecnico-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div>
+        <div class="tecnico-nome">{{ chamado.tecnico || 'Não atribuído' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção: Observação (se houver) -->
+  <div class="info-card animate-fade-in-up animate-delay-4" *ngIf="chamado.observacao">
+    <div class="info-card-title">
+      <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      Observação do Atendimento
+    </div>
+    <p class="observacao-texto">{{ chamado.observacao }}</p>
+  </div>
+
+  <!-- Botão Atualizar Status -->
+  <div class="detalhe-actions animate-fade-in-up animate-delay-5">
+    <button
+      class="btn-atualizar"
+      (click)="irParaAtualizarStatus()"
+      [disabled]="chamado.status === 'Concluído' || chamado.status === 'Cancelado'"
+      id="btn-atualizar-status"
+    >
+      <ion-icon name="sync-outline"></ion-icon>
+      {{ chamado.status === 'Concluído' || chamado.status === 'Cancelado' ? 'Chamado Encerrado' : 'Atualizar Status' }}
+    </button>
+
+    <button class="btn-voltar-lista" (click)="voltarParaLista()">
+      <ion-icon name="list-outline"></ion-icon>
+      Ver Lista de Chamados
+    </button>
+  </div>
+
+</ion-content>
+
+<!-- Estado de chamado não encontrado -->
+<ion-content *ngIf="!chamado" class="detalhe-content">
+  <div class="empty-state animate-fade-in-up">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <button class="btn-voltar-lista" (click)="voltarParaLista()">Voltar</button>
+  </div>
+</ion-content>

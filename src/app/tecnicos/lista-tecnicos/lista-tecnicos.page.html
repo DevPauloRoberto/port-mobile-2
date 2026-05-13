@@ -1,0 +1,90 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Técnicos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irParaCadastro()" id="btn-novo-tecnico">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lista-content">
+
+  <!-- Resumo rápido -->
+  <div class="tecnicos-resumo animate-fade-in-down">
+    <div class="resumo-item">
+      <span class="resumo-num">{{ totalAtivos }}</span>
+      <span class="resumo-label">Ativos</span>
+    </div>
+    <div class="resumo-divider"></div>
+    <div class="resumo-item">
+      <span class="resumo-num">{{ totalInativos }}</span>
+      <span class="resumo-label">Inativos</span>
+    </div>
+    <div class="resumo-divider"></div>
+    <div class="resumo-item">
+      <span class="resumo-num">{{ tecnicos.length }}</span>
+      <span class="resumo-label">Total</span>
+    </div>
+  </div>
+
+  <!-- Filtro de situação -->
+  <div class="filter-row">
+    <button class="chip" *ngFor="let f of filtros" [class.active]="filtroAtivo === f.valor"
+      (click)="aplicarFiltro(f.valor)">
+      {{ f.label }}
+    </button>
+  </div>
+
+  <!-- Lista de técnicos -->
+  <div class="tecnicos-lista" *ngIf="tecnicosFiltrados.length > 0">
+    <div class="tecnico-card animate-fade-in-up" [class]="'animate-delay-' + (i + 1)"
+      *ngFor="let t of tecnicosFiltrados; let i = index" [id]="'tecnico-' + t.id">
+      <!-- Avatar -->
+      <div class="tecnico-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+
+      <!-- Informações -->
+      <div class="tecnico-info">
+        <div class="tecnico-nome">{{ t.nome }}</div>
+        <div class="tecnico-espec">
+          <ion-icon [name]="getEspecialidadeIcone(t.especialidade)"></ion-icon>
+          {{ t.especialidade }}
+        </div>
+        <div class="tecnico-contato">
+          <ion-icon name="call-outline"></ion-icon>
+          {{ t.contato }}
+        </div>
+      </div>
+
+      <!-- Situação e ações -->
+      <div class="tecnico-acoes">
+        <span class="situacao-badge" [class.ativo]="t.situacao === 'Ativo'" [class.inativo]="t.situacao === 'Inativo'">
+          {{ t.situacao }}
+        </span>
+        <button class="btn-excluir" (click)="confirmarExclusao(t)" [id]="'excluir-tecnico-' + t.id">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado vazio -->
+  <div class="empty-state animate-fade-in-up" *ngIf="tecnicosFiltrados.length === 0">
+    <div class="empty-icon">
+      <ion-icon name="people-outline"></ion-icon>
+    </div>
+    <h3>Nenhum técnico encontrado</h3>
+    <p>{{ filtroAtivo !== 'todos' ? 'Tente remover o filtro.' : 'Cadastre o primeiro técnico.' }}</p>
+    <button class="btn-empty-action" (click)="irParaCadastro()">
+      <ion-icon name="person-add-outline"></ion-icon>
+      Cadastrar Técnico
+    </button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,334 @@
+// ============================================================
+// FORMULÁRIOS — Estilos compartilhados
+// ============================================================
+
+.form-content {
+  --background: var(--app-bg-primary);
+  --padding-bottom: 32px;
+}
+
+// Seção do formulário
+.form-section {
+  margin: 16px 16px 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 18px 16px;
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--app-text-accent);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+// Grupo de campo
+.field-group {
+  margin-bottom: 16px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(232, 234, 246, 0.7);
+    margin-bottom: 7px;
+    letter-spacing: 0.3px;
+
+    &.required::after {
+      content: ' *';
+      color: #ff1744;
+    }
+  }
+
+  .field-hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--app-text-muted);
+    margin-top: 6px;
+
+    ion-icon {
+      font-size: 14px;
+      color: #ffd600;
+    }
+
+    .link-hint {
+      color: var(--app-text-accent);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+}
+
+// Wrapper de input
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+  }
+
+  &.input-error {
+    border-color: rgba(255, 23, 68, 0.5);
+  }
+
+  &.textarea-wrapper {
+    align-items: flex-start;
+    padding-top: 12px;
+  }
+
+  .input-icon {
+    font-size: 18px;
+    color: var(--app-text-muted);
+    padding-left: 12px;
+    padding-right: 4px;
+    flex-shrink: 0;
+  }
+}
+
+// Input customizado
+.custom-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 13px 14px;
+  font-size: 14px;
+  color: var(--ion-text-color);
+  font-family: inherit;
+  min-height: 46px;
+
+  &::placeholder {
+    color: var(--app-text-muted);
+    font-size: 13px;
+  }
+
+  &.date-input {
+    color-scheme: dark;
+  }
+}
+
+// Textarea customizada
+.custom-textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 14px 13px;
+  font-size: 14px;
+  color: var(--ion-text-color);
+  font-family: inherit;
+  resize: none;
+  line-height: 1.5;
+
+  &::placeholder {
+    color: var(--app-text-muted);
+    font-size: 13px;
+  }
+}
+
+// Select customizado
+.select-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+  }
+
+  &.input-error {
+    border-color: rgba(255, 23, 68, 0.5);
+  }
+
+  .input-icon {
+    font-size: 18px;
+    color: var(--app-text-muted);
+    padding-left: 12px;
+    flex-shrink: 0;
+  }
+
+  .select-arrow {
+    position: absolute;
+    right: 12px;
+    font-size: 16px;
+    color: var(--app-text-muted);
+    pointer-events: none;
+  }
+}
+
+.custom-select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 13px 36px 13px 10px;
+  font-size: 14px;
+  color: var(--ion-text-color);
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 46px;
+  cursor: pointer;
+
+  option {
+    background: #121830;
+    color: #e8eaf6;
+  }
+}
+
+// Grid de prioridade
+.priority-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.priority-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+
+  ion-icon {
+    font-size: 18px;
+  }
+
+  &.priority-baixa.selected {
+    background: rgba(0, 230, 118, 0.15);
+    border-color: rgba(0, 230, 118, 0.4);
+    color: #00e676;
+    box-shadow: 0 0 12px rgba(0, 230, 118, 0.2);
+  }
+
+  &.priority-media.selected {
+    background: rgba(0, 188, 212, 0.15);
+    border-color: rgba(0, 188, 212, 0.4);
+    color: #00bcd4;
+    box-shadow: 0 0 12px rgba(0, 188, 212, 0.2);
+  }
+
+  &.priority-alta.selected {
+    background: rgba(255, 214, 0, 0.15);
+    border-color: rgba(255, 214, 0, 0.4);
+    color: #ffd600;
+    box-shadow: 0 0 12px rgba(255, 214, 0, 0.2);
+  }
+
+  &.priority-urgente.selected {
+    background: rgba(255, 23, 68, 0.15);
+    border-color: rgba(255, 23, 68, 0.4);
+    color: #ff1744;
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.2);
+  }
+}
+
+// Mensagem de erro
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #ff4569;
+  margin-top: 5px;
+
+  ion-icon {
+    font-size: 13px;
+  }
+}
+
+// Ações do formulário
+.form-actions {
+  padding: 20px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .btn-salvar {
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, #00d4ff, #7b2fff);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    transition: all 0.2s ease;
+
+    ion-icon { font-size: 20px; }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .btn-cancelar {
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: var(--app-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+
+    ion-icon { font-size: 18px; }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}

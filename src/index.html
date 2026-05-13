@@ -1,22 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="utf-8" />
-  <title>Ionic App</title>
+  <title>SupportTech — Controle de Chamados Técnicos</title>
+  <meta name="description" content="Sistema mobile de controle de chamados técnicos. Cadastre, acompanhe e resolva chamados de TI." />
 
   <base href="/" />
 
-  <meta name="color-scheme" content="light dark" />
+  <!-- Força dark mode sempre -->
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0e1a" />
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="msapplication-tap-highlight" content="no" />
 
   <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
 
-  <!-- add to homescreen for ios -->
+  <!-- Add to homescreen for iOS -->
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SupportTech" />
+
+  <style>
+    /* Previne flash branco antes do Angular carregar */
+    body {
+      background-color: #0a0e1a !important;
+      color: #e8eaf6;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
 </head>
 
 <body>

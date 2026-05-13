@@ -1,0 +1,122 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irParaCadastro()" id="btn-novo-chamado-lista">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lista-content">
+
+  <!-- Barra de busca e filtros -->
+  <div class="search-bar animate-fade-in-down">
+    <div class="search-input-wrapper">
+      <ion-icon name="search-outline"></ion-icon>
+      <input
+        type="text"
+        [(ngModel)]="termoBusca"
+        (ngModelChange)="filtrarChamados()"
+        placeholder="Buscar por título, solicitante..."
+        class="search-input"
+      />
+      <button *ngIf="termoBusca" (click)="limparBusca()" class="clear-search">
+        <ion-icon name="close-circle"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Filtros de status -->
+    <div class="filter-chips">
+      <button
+        class="chip"
+        *ngFor="let f of filtros"
+        [class.active]="filtroAtivo === f.valor"
+        (click)="aplicarFiltro(f.valor)"
+      >
+        {{ f.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Contador de resultados -->
+  <div class="results-count" *ngIf="chamadosFiltrados.length > 0">
+    <span>{{ chamadosFiltrados.length }} chamado(s) encontrado(s)</span>
+  </div>
+
+  <!-- Lista de chamados -->
+  <div class="chamados-lista" *ngIf="chamadosFiltrados.length > 0">
+    <div
+      class="chamado-card animate-fade-in-up"
+      [class]="'animate-delay-' + (i + 1)"
+      *ngFor="let chamado of chamadosFiltrados; let i = index"
+      (click)="verDetalhes(chamado.id)"
+      [id]="'chamado-' + chamado.id"
+    >
+      <!-- Barra de cor de prioridade -->
+      <div class="priority-bar" [class]="'priority-' + getPrioridadeClasse(chamado.prioridade)"></div>
+
+      <div class="chamado-content">
+        <!-- Header do card -->
+        <div class="chamado-header">
+          <div class="chamado-id">#{{ chamado.id }}</div>
+          <div class="badges">
+            <span class="badge-prioridade" [class]="getPrioridadeClasse(chamado.prioridade)">
+              {{ chamado.prioridade }}
+            </span>
+            <span class="badge-status" [class]="getStatusClasse(chamado.status)">
+              {{ chamado.status }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Título -->
+        <h3 class="chamado-titulo">{{ chamado.titulo }}</h3>
+
+        <!-- Infos -->
+        <div class="chamado-infos">
+          <div class="info-item">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>{{ chamado.solicitante }}</span>
+          </div>
+          <div class="info-item" *ngIf="chamado.setor">
+            <ion-icon name="business-outline"></ion-icon>
+            <span>{{ chamado.setor }}</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="construct-outline"></ion-icon>
+            <span>{{ chamado.tecnico || 'Não atribuído' }}</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ formatarData(chamado.dataAbertura) }}</span>
+          </div>
+        </div>
+
+        <!-- Seta de navegação -->
+        <div class="chamado-arrow">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado vazio -->
+  <div class="empty-state animate-fade-in-up" *ngIf="chamadosFiltrados.length === 0">
+    <div class="empty-icon">
+      <ion-icon name="document-outline"></ion-icon>
+    </div>
+    <h3>Nenhum chamado encontrado</h3>
+    <p *ngIf="termoBusca || filtroAtivo !== 'todos'">Tente remover os filtros ou buscar com outros termos.</p>
+    <p *ngIf="!termoBusca && filtroAtivo === 'todos'">Ainda não há chamados cadastrados.</p>
+    <button class="btn-empty-action" (click)="irParaCadastro()">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      Criar Primeiro Chamado
+    </button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,150 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-title>Menu Principal</ion-title>
+        <ion-buttons slot="end">
+            <div class="user-info">
+                <ion-icon name="person-circle-outline"></ion-icon>
+                <span>{{ nomeUsuario }}</span>
+            </div>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+
+    <!-- Saudação -->
+    <div class="menu-greeting animate-fade-in-down">
+        <p class="greeting-text">Olá, <strong>{{ nomeUsuario }}</strong>!</p>
+        <p class="greeting-sub">Selecione uma opção abaixo</p>
+        <div class="stats-mini">
+            <div class="mini-stat">
+                <span class="mini-number">{{ totalChamados }}</span>
+                <span class="mini-label">Chamados</span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+                <span class="mini-number">{{ tecnicosAtivos }}</span>
+                <span class="mini-label">Técnicos Ativos</span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+                <span class="mini-number">{{ chamadosAbertos }}</span>
+                <span class="mini-label">Em Aberto</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid de botões de navegação -->
+    <div class="menu-grid">
+
+        <!-- Linha 1 -->
+        <div class="menu-row">
+
+            <!-- Novo Chamado -->
+            <button type="button" class="menu-card card-blue animate-fade-in-up animate-delay-1"
+                (click)="navegar('/cadastro-chamado')" id="btn-novo-chamado">
+                <div class="card-icon-wrap">
+                    <ion-icon name="add-circle-outline"></ion-icon>
+                </div>
+                <span class="card-label">Novo Chamado</span>
+                <span class="card-desc">Registrar ocorrência</span>
+                <div class="card-arrow">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </button>
+
+            <!-- Lista de Chamados -->
+            <button type="button" class="menu-card card-purple animate-fade-in-up animate-delay-2"
+                (click)="navegar('/lista-chamados')" id="btn-lista-chamados">
+                <div class="card-icon-wrap">
+                    <ion-icon name="list-outline"></ion-icon>
+                </div>
+                <span class="card-label">Chamados</span>
+                <span class="card-desc">Ver todos os chamados</span>
+                <div class="card-arrow">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </button>
+
+        </div>
+
+        <!-- Linha 2 -->
+        <div class="menu-row">
+
+            <!-- Cadastrar Técnico -->
+            <button type="button" class="menu-card card-teal animate-fade-in-up animate-delay-3"
+                (click)="navegar('/cadastro-tecnico')" id="btn-cadastro-tecnico">
+                <div class="card-icon-wrap">
+                    <ion-icon name="person-add-outline"></ion-icon>
+                </div>
+                <span class="card-label">Novo Técnico</span>
+                <span class="card-desc">Cadastrar profissional</span>
+                <div class="card-arrow">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </button>
+
+            <!-- Lista de Técnicos -->
+            <button type="button" class="menu-card card-green animate-fade-in-up animate-delay-4"
+                (click)="navegar('/lista-tecnicos')" id="btn-lista-tecnicos">
+                <div class="card-icon-wrap">
+                    <ion-icon name="people-outline"></ion-icon>
+                </div>
+                <span class="card-label">Técnicos</span>
+                <span class="card-desc">Equipe de suporte</span>
+                <div class="card-arrow">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </button>
+
+        </div>
+
+        <!-- Linha 3 — Resumo e Sobre -->
+        <div class="menu-row">
+
+            <!-- Resumo -->
+            <button type="button" class="menu-card card-orange animate-fade-in-up animate-delay-5"
+                (click)="navegar('/resumo')" id="btn-resumo">
+                <div class="card-icon-wrap">
+                    <ion-icon name="stats-chart-outline"></ion-icon>
+                </div>
+                <span class="card-label">Resumo</span>
+                <span class="card-desc">Estatísticas gerais</span>
+                <div class="card-arrow">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </button>
+
+            <!-- Sobre -->
+            <button type="button" class="menu-card card-indigo animate-fade-in-up animate-delay-6"
+                (click)="navegar('/sobre')" id="btn-sobre">
+                <div class="card-icon-wrap">
+                    <ion-icon name="information-circle-outline"></ion-icon>
+                </div>
+                <span class="card-label">Sobre</span>
+                <span class="card-desc">Sobre o aplicativo</span>
+                <div class="card-arrow">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+            </button>
+
+        </div>
+
+        <!-- Botão Sair — largura total -->
+        <button type="button" class="menu-card card-danger card-full animate-fade-in-up animate-delay-7"
+            (click)="sair()" id="btn-sair">
+            <div class="card-icon-wrap">
+                <ion-icon name="log-out-outline"></ion-icon>
+            </div>
+            <div class="card-text">
+                <span class="card-label">Sair do Sistema</span>
+                <span class="card-desc">Encerrar sessão atual</span>
+            </div>
+            <div class="card-arrow">
+                <ion-icon name="chevron-forward-outline"></ion-icon>
+            </div>
+        </button>
+
+    </div>
+
+</ion-content>

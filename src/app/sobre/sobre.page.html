@@ -1,0 +1,143 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="sobre-content">
+
+  <!-- Hero do aplicativo -->
+  <div class="sobre-hero animate-fade-in-down">
+    <div class="app-logo">
+      <ion-icon name="construct-outline"></ion-icon>
+    </div>
+    <h1 class="app-name-sobre">SupportTech</h1>
+    <div class="app-version">Versão 1.0.0</div>
+    <div class="app-badge">
+      <ion-icon name="phone-portrait-outline"></ion-icon>
+      Ionic / Angular
+    </div>
+  </div>
+
+  <!-- Seção: Sobre o App -->
+  <div class="sobre-card animate-fade-in-up animate-delay-1">
+    <div class="card-icon-header">
+      <ion-icon name="information-circle-outline"></ion-icon>
+    </div>
+    <h3>Sobre o Aplicativo</h3>
+    <p>
+      O <strong>SupportTech</strong> é um sistema mobile de controle de chamados técnicos,
+      desenvolvido para facilitar o gerenciamento de ocorrências de TI dentro de organizações.
+      Permite registrar, acompanhar e resolver chamados técnicos de forma organizada e eficiente.
+    </p>
+  </div>
+
+  <!-- Seção: Objetivo -->
+  <div class="sobre-card animate-fade-in-up animate-delay-2">
+    <div class="card-icon-header">
+      <ion-icon name="rocket-outline"></ion-icon>
+    </div>
+    <h3>Objetivo do Projeto</h3>
+    <p>
+      Aplicar na prática os conceitos de desenvolvimento mobile com <strong>Ionic/Angular</strong>,
+      incluindo: criação de páginas e rotas, formulários com <code>ngModel</code>,
+      manipulação de arrays em TypeScript, compartilhamento de dados via Angular Service,
+      e construção de interfaces mobile organizadas.
+    </p>
+  </div>
+
+  <!-- Seção: Disciplina e Aluno -->
+  <div class="sobre-card animate-fade-in-up animate-delay-3">
+    <div class="card-icon-header">
+      <ion-icon name="school-outline"></ion-icon>
+    </div>
+    <h3>Informações Acadêmicas</h3>
+    <div class="info-list">
+      <div class="info-item-sobre">
+        <ion-icon name="book-outline"></ion-icon>
+        <div>
+          <span class="info-label-sobre">Disciplina</span>
+          <span class="info-value-sobre">Desenvolvimento Mobile</span>
+        </div>
+      </div>
+      <div class="info-item-sobre">
+        <ion-icon name="person-outline"></ion-icon>
+        <div>
+          <span class="info-label-sobre">Projeto</span>
+          <span class="info-value-sobre">App de Controle de Chamados Técnicos</span>
+        </div>
+      </div>
+      <div class="info-item-sobre">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <div>
+          <span class="info-label-sobre">Ano</span>
+          <span class="info-value-sobre">2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção: Tecnologias -->
+  <div class="sobre-card animate-fade-in-up animate-delay-4">
+    <div class="card-icon-header">
+      <ion-icon name="code-slash-outline"></ion-icon>
+    </div>
+    <h3>Tecnologias Utilizadas</h3>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <span class="tech-icon tech-ionic">⚡</span>
+        <span class="tech-name">Ionic Framework</span>
+        <span class="tech-version">v6</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon tech-angular">🅰️</span>
+        <span class="tech-name">Angular</span>
+        <span class="tech-version">v14</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon tech-ts">🔷</span>
+        <span class="tech-name">TypeScript</span>
+        <span class="tech-version">v4.7</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon tech-scss">🎨</span>
+        <span class="tech-name">SCSS</span>
+        <span class="tech-version">CSS3</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">📦</span>
+        <span class="tech-name">Capacitor</span>
+        <span class="tech-version">v4</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">🔣</span>
+        <span class="tech-name">Ionicons</span>
+        <span class="tech-version">v6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção: Funcionalidades -->
+  <div class="sobre-card animate-fade-in-up animate-delay-5">
+    <div class="card-icon-header">
+      <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+    </div>
+    <h3>Funcionalidades</h3>
+    <div class="feature-list">
+      <div class="feature-item" *ngFor="let f of funcionalidades">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>{{ f }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <div class="sobre-footer animate-fade-in-up">
+    <p>Desenvolvido com 💙 usando Ionic/Angular</p>
+    <p class="footer-disclaimer">Os dados são armazenados apenas em memória durante a sessão.</p>
+  </div>
+
+</ion-content>
