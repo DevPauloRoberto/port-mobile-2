@@ -78,15 +78,15 @@ export class CadastroChamadoPage implements OnInit {
 
     this.chamadosService.adicionarChamado(this.chamado);
     await this.mostrarToast('Chamado registrado com sucesso!', 'success');
-    this.navCtrl.navigateForward('/lista-chamados');
+    this.navCtrl.navigateRoot('/lista-chamados');
   }
 
   irParaTecnicos(): void {
-    this.navCtrl.navigateForward('/cadastro-tecnico');
+    this.navCtrl.navigateRoot('/cadastro-tecnico');
   }
 
   voltar(): void {
-    this.navCtrl.navigateBack('/menu');
+    this.navCtrl.navigateRoot('/menu');
   }
 
   private async mostrarToast(mensagem: string, tipo: 'success' | 'warning' | 'danger'): Promise<void> {

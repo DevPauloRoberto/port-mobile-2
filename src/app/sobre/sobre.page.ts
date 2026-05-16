@@ -33,6 +33,6 @@ export class SobrePage {
   constructor(private navCtrl: NavController) {}
 
   voltar(): void {
-    this.navCtrl.navigateBack('/menu');
+    this.navCtrl.navigateRoot('/menu');
   }
 }

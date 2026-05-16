@@ -75,11 +75,11 @@ export class ListaChamadosPage implements OnInit {
   }
 
   verDetalhes(id: number): void {
-    this.navCtrl.navigateForward(['/detalhe-chamado', id]);
+    this.navCtrl.navigateRoot(['/detalhe-chamado', id]);
   }
 
   irParaCadastro(): void {
-    this.navCtrl.navigateForward('/cadastro-chamado');
+    this.navCtrl.navigateRoot('/cadastro-chamado');
   }
 
   formatarData(data: string): string {

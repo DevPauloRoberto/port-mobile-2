@@ -42,12 +42,12 @@ export class DetalheChamadoPage implements OnInit {
 
   irParaAtualizarStatus(): void {
     if (this.chamado) {
-      this.navCtrl.navigateForward(['/atualizar-status', this.chamado.id]);
+      this.navCtrl.navigateRoot(['/atualizar-status', this.chamado.id]);
     }
   }
 
   voltarParaLista(): void {
-    this.navCtrl.navigateBack('/lista-chamados');
+    this.navCtrl.navigateRoot('/lista-chamados');
   }
 
   async confirmarExclusao(): Promise<void> {
@@ -80,7 +80,7 @@ export class DetalheChamadoPage implements OnInit {
       });
       await toast.present();
 
-      this.navCtrl.navigateBack('/lista-chamados');
+      this.navCtrl.navigateRoot('/lista-chamados');
     }
   }
 

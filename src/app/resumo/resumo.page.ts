@@ -40,6 +40,6 @@ export class ResumoPage {
   }
 
   irPara(rota: string): void {
-    this.navCtrl.navigateForward(rota);
+    this.navCtrl.navigateRoot(rota);
   }
 }

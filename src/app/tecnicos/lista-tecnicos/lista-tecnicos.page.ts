@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AlertController, NavController, ToastController } from '@ionic/angular';
 import { ChamadosService, Tecnico } from '../../services/chamados';
 
 /**
@@ -34,7 +33,7 @@ export class ListaTecnicosPage implements OnInit {
 
   constructor(
     private chamadosService: ChamadosService,
-    private router: Router,
+    private navCtrl: NavController,
     private alertCtrl: AlertController,
     private toastCtrl: ToastController
   ) { }
@@ -62,7 +61,7 @@ export class ListaTecnicosPage implements OnInit {
   }
 
   irParaCadastro(): void {
-    this.router.navigate(['/cadastro-tecnico']);
+    this.navCtrl.navigateRoot('/cadastro-tecnico');
   }
 
   async confirmarExclusao(tecnico: Tecnico): Promise<void> {

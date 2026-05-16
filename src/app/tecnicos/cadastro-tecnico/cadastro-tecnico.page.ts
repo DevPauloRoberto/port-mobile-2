@@ -71,10 +71,10 @@ export class CadastroTecnicoPage {
     });
     await toast.present();
 
-    this.navCtrl.navigateForward('/lista-tecnicos');
+    this.navCtrl.navigateRoot('/lista-tecnicos');
   }
 
   voltar(): void {
-    this.navCtrl.navigateBack('/menu');
+    this.navCtrl.navigateRoot('/menu');
   }
 }

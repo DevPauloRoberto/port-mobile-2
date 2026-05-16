@@ -62,11 +62,11 @@ export class AtualizarStatusPage implements OnInit {
     });
     await toast.present();
 
-    this.navCtrl.navigateBack(['/detalhe-chamado', this.chamadoId]);
+    this.navCtrl.navigateRoot(['/detalhe-chamado', this.chamadoId]);
   }
 
   cancelar(): void {
-    this.navCtrl.navigateBack(['/detalhe-chamado', this.chamadoId]);
+    this.navCtrl.navigateRoot(['/detalhe-chamado', this.chamadoId]);
   }
 
   getStatusClasse(status: string): string {
